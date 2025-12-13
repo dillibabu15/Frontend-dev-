@@ -51,11 +51,11 @@ const ProgressBar: React.FC<{ currentStep: number; totalSteps: number }> = ({ cu
           isActive ? 'bg-sky-500 flex-grow' : 'bg-gray-300 flex-none'
         }`}
         style={{ width: `${100 / totalSteps}%` }} 
-      ></div>
+      />
     );
   });
 
-  return <div className="flex w-full max-w-xs mx-auto mb-6">{segments}</div>; // Adjusted max-w for better centering
+  return <div className="flex w-full max-w-xs mx-auto mb-6">{segments}</div>;
 };
 
 interface OptionButtonProps {
@@ -71,18 +71,14 @@ const OptionButton: React.FC<OptionButtonProps> = ({ option, isSelected, onSelec
   let backgroundColor = "#FFFFFF";
 
   if (isSelected) {
-    // Selected option highlight - green border
     borderColor = "#10B981";
   }
 
   if (isAnswered) {
-    // Locked state after submission
     if (isCorrect) {
-      // Correct answer feedback
       borderColor = "#10B981";
       backgroundColor = "rgba(16, 185, 129, 0.1)";
     } else if (isSelected) {
-      // Incorrect selection feedback
       borderColor = "#EF4444";
       backgroundColor = "rgba(239, 68, 68, 0.1)";
     }
@@ -95,11 +91,7 @@ const OptionButton: React.FC<OptionButtonProps> = ({ option, isSelected, onSelec
         height: '78px',
         borderRadius: '10px',
         border: `1px solid ${borderColor}`,
-        gap: '10px',
-        paddingTop: '24px',
-        paddingRight: '277px',
-        paddingBottom: '24px',
-        paddingLeft: '277px',
+        padding: '24px 277px',
         background: backgroundColor,
         cursor: isAnswered ? 'default' : 'pointer',
         transition: 'all 0.2s',
@@ -118,7 +110,6 @@ const OptionButton: React.FC<OptionButtonProps> = ({ option, isSelected, onSelec
   );
 };
 
-
 // --- Main Component ---
 interface QuizCardProps {
   onComplete: () => void;
@@ -133,13 +124,11 @@ const QuizCard: React.FC<QuizCardProps> = ({ onComplete }) => {
   const currentQuestion = QUIZ_DATA[currentQuestionIndex];
   const totalQuestions = QUIZ_DATA.length;
   const isLastQuestion = currentQuestionIndex === totalQuestions - 1;
-  // Answering is a two-step process: select option, then click next.
   const isOptionSelected = selectedOption !== null;
 
   const handleNext = () => {
     if (!isOptionSelected) return;
 
-    // Check answer and update score when moving to the next question
     if (selectedOption === currentQuestion.correctAnswer) {
       setScore(prev => prev + 1);
     }
@@ -164,45 +153,40 @@ const QuizCard: React.FC<QuizCardProps> = ({ onComplete }) => {
     setIsQuizComplete(false);
   };
 
-  // --- Score Screen UI (matches Figma's score screen) ---
+  // Gradient text style
+  const gradientTextStyle = {
+    background: 'linear-gradient(90deg, #15313D 0%, #3CABDA 100%)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    backgroundClip: 'text',
+  };
+
+  // --- Score Screen UI ---
   if (isQuizComplete) {
     const finalScore = calculateScorePercentage();
     
     return (
-      <div className="p-8 sm:p-12 text-center" style={{ backgroundColor: '#FFFFFF', maxWidth: '100%' }}>
-        <p className="text-xl text-gray-600 mb-8 ">Keep Learning!</p>
+      <div className="p-8 sm:p-12 text-center">
+        <p className="text-xl text-gray-600 mb-8">Keep Learning!</p>
+        
         <h1 
           className="text-4xl sm:text-6xl serif-display italic mb-12"
-          style={{
-            background: 'linear-gradient(90deg, #15313D 0%, #3CABDA 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}
+          style={gradientTextStyle}
         >
           Your Final Score is
         </h1>
         
-        {/* Large score value consistent with the design */}
-        <p className="text-9xl font-bold mb-16 italic text-blue-700" style={{
-            background: 'linear-gradient(90deg, #15313D 0%, #3CABDA 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}>
-          
-            {finalScore}%
+        <p 
+          className="text-9xl font-bold italic mb-16"
+          style={gradientTextStyle}
+        >
+          {finalScore}%
         </p>
         
         <button
           onClick={handleStartAgain}
-          className="px-8 py-3 bg-sky-200/90 text-blue-700 font-semibold rounded shadow-lg hover:bg-sky-300 transition duration-300"
-          style={{
-            background: 'linear-gradient(90deg, #15313D 0%, #3CABDA 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}
+          className="px-8 py-3 font-semibold rounded shadow-lg hover:opacity-90 transition duration-300"
+          style={gradientTextStyle}
         >
           Start Again
         </button>
@@ -210,7 +194,7 @@ const QuizCard: React.FC<QuizCardProps> = ({ onComplete }) => {
     );
   }
 
-  // --- Quiz Question UI (matches Figma's question screen) ---
+  // --- Quiz Question UI ---
   return (
     <div 
       className="overflow-visible relative"
@@ -225,23 +209,38 @@ const QuizCard: React.FC<QuizCardProps> = ({ onComplete }) => {
         color: '#15313D',
       }}
     >
-      {/* Mascot positioned outside the card on the left */}
-      <div className="absolute" style={{ zIndex: 10, bottom: '20px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-        <img src={bestOfLuckMessage} alt="Best of Luck!" style={{ width: '180px', marginLeft: '-80px' ,marginBottom: '-20px'}} />
-        <img src={pawImage} alt="Paw" style={{ width: '120px', marginLeft: '20px', marginBottom: '5px' }} />
+      {/* Mascot positioned outside the card */}
+      <div 
+        className="absolute" 
+        style={{ 
+          zIndex: 10, 
+          bottom: '20px', 
+          display: 'flex', 
+          flexDirection: 'column', 
+          alignItems: 'flex-start' 
+        }}
+      >
+        <img 
+          src={bestOfLuckMessage} 
+          alt="Best of Luck!" 
+          style={{ width: '180px', marginLeft: '-80px', marginBottom: '-20px' }} 
+        />
+        <img 
+          src={pawImage} 
+          alt="Paw" 
+          style={{ width: '120px', marginLeft: '20px', marginBottom: '5px' }} 
+        />
       </div>
-      
 
-      {/* Glassmorphism Card: rounded-3xl, bg-white/80, backdrop-blur-xl, soft shadow */}
+      {/* Main Card */}
       <div 
         className="bg-white/80 backdrop-blur-xl shadow-2xl shadow-sky-400/50 h-full flex flex-col"
         style={{ borderRadius: '42px', padding: '80px 120px' }}
       >
-
         {/* Header Section */}
         <div className="flex flex-col items-center mb-8">
           <div 
-            className="text-center mb-4 px-8 py-4  inline-block"
+            className="text-center mb-4 px-8 py-4"
             style={{
               fontFamily: 'DM Serif Display, serif',
               fontWeight: 400,
@@ -249,10 +248,7 @@ const QuizCard: React.FC<QuizCardProps> = ({ onComplete }) => {
               fontSize: '90px',
               lineHeight: '102px',
               letterSpacing: '-4px',
-              background: 'linear-gradient(90deg, #15313D 0%, #3CABDA 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
+              ...gradientTextStyle,
             }}
           >
             Test Your Knowledge
@@ -265,7 +261,7 @@ const QuizCard: React.FC<QuizCardProps> = ({ onComplete }) => {
         {/* Progress Bar */}
         <ProgressBar currentStep={currentQuestionIndex + 1} totalSteps={totalQuestions} />
 
-        {/* Question Card with gradient background */}
+        {/* Question Card */}
         <div 
           className="flex items-center justify-center mb-6 mx-auto"
           style={{
@@ -273,11 +269,7 @@ const QuizCard: React.FC<QuizCardProps> = ({ onComplete }) => {
             height: '78px',
             borderRadius: '10px',
             border: '1px solid #D1D5DB',
-            gap: '10px',
-            paddingTop: '24px',
-            paddingRight: '277px',
-            paddingBottom: '24px',
-            paddingLeft: '277px',
+            padding: '24px 277px',
             background: 'linear-gradient(89.72deg, #C6E9F7 0.09%, #E5F8FF 99.91%)',
           }}
         >
@@ -294,21 +286,16 @@ const QuizCard: React.FC<QuizCardProps> = ({ onComplete }) => {
               option={option}
               isSelected={selectedOption === option}
               onSelect={setSelectedOption}
-              // The answer is considered 'answered' after the user clicks Next/Submit, 
-              // which happens in handleNext and advances the index.
               isAnswered={false} 
               isCorrect={false}
             />
           ))}
         </div>
-        
 
         {/* Footer/Navigation */}
         <div className="flex justify-end items-center mt-auto">
-          
-          {/* Navigation Buttons */}
           <div className="flex items-center space-x-2">
-            {/* Previous Arrow Button (Disabled on Q1) */}
+            {/* Previous Button */}
             <button
               className={`p-2 rounded transition-all duration-300 ${
                 currentQuestionIndex === 0
@@ -335,16 +322,13 @@ const QuizCard: React.FC<QuizCardProps> = ({ onComplete }) => {
               disabled={!isOptionSelected}
             >
               {isLastQuestion ? (
-                // Submit button text on the final question
                 <span className="px-3 py-1 text-sm font-semibold">Submit</span>
               ) : (
-                // Next arrow button
                 <span>&rarr;</span>
               )}
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );
