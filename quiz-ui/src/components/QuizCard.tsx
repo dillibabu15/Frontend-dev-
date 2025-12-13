@@ -120,7 +120,11 @@ const OptionButton: React.FC<OptionButtonProps> = ({ option, isSelected, onSelec
 
 
 // --- Main Component ---
-const QuizCard: React.FC = () => {
+interface QuizCardProps {
+  onComplete: () => void;
+}
+
+const QuizCard: React.FC<QuizCardProps> = ({ onComplete }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [score, setScore] = useState<number>(0);
@@ -142,6 +146,7 @@ const QuizCard: React.FC = () => {
 
     if (isLastQuestion) {
       setIsQuizComplete(true);
+      onComplete();
     } else {
       setCurrentQuestionIndex(prev => prev + 1);
       setSelectedOption(null);
@@ -164,7 +169,7 @@ const QuizCard: React.FC = () => {
     const finalScore = calculateScorePercentage();
     
     return (
-      <div className="p-8 sm:p-12 text-center" >
+      <div className="p-8 sm:p-12 text-center" style={{ backgroundColor: '#FFFFFF', maxWidth: '100%' }}>
         <p className="text-xl text-gray-600 mb-8 ">Keep Learning!</p>
         <h1 
           className="text-4xl sm:text-6xl serif-display italic mb-12"
@@ -179,7 +184,7 @@ const QuizCard: React.FC = () => {
         </h1>
         
         {/* Large score value consistent with the design */}
-        <p className="text-9xl font-bold mb-16 text-blue-700" style={{
+        <p className="text-9xl font-bold mb-16 italic text-blue-700" style={{
             background: 'linear-gradient(90deg, #15313D 0%, #3CABDA 100%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
